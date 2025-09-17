@@ -57,13 +57,13 @@ class Inventario(BaseModel):
     fecha_vencimiento: Optional[date] = None
     esta_vencido: bool = Field(default=False)
     dias_vida_util: Optional[int] = Field(default=365, ge=0)
-    creado_el: datetime = Field(default_factory=datetime.now)
-    actualizado_el: datetime = Field(default_factory=datetime.now)
+    creado_el: datetime = Field(default_factory=datetime.utcnow)
+    actualizado_el: datetime = Field(default_factory=datetime.utcnow)
 
     class Config:
         allow_population_by_field_name = True
         arbitrary_types_allowed = True
-        json_encoders = {ObjectId: str}
+        json_encoders = {ObjectId: str, datetime: lambda v: v.isoformat()}
         use_enum_values = True
 
 

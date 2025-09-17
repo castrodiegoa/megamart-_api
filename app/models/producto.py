@@ -35,13 +35,13 @@ class Producto(BaseModel):
     )
     unidad: str = Field(..., description="Unidad de medida (kg, unidad, etc.)")
     activo: bool = Field(default=True, description="Si el producto está activo")
-    creado_el: datetime = Field(default_factory=datetime.now)
-    actualizado_el: datetime = Field(default_factory=datetime.now)
+    creado_el: datetime = Field(default_factory=datetime.utcnow)
+    actualizado_el: datetime = Field(default_factory=datetime.utcnow)
 
     class Config:
         allow_population_by_field_name = True
         arbitrary_types_allowed = True
-        json_encoders = {ObjectId: str}
+        json_encoders = {ObjectId: str, datetime: lambda v: v.isoformat()}
         schema_extra = {
             "example": {
                 "sku": "PRD-00012345",

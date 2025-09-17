@@ -35,13 +35,13 @@ class Sucursal(BaseModel):
     telefono: str = Field(..., description="Teléfono de la sucursal")
     gerente: str = Field(..., description="Nombre del gerente")
     estado: EstadoSucursal = EstadoSucursal.activa
-    creado_el: datetime = Field(default_factory=datetime.now)
-    actualizado_el: datetime = Field(default_factory=datetime.now)
+    creado_el: datetime = Field(default_factory=datetime.utcnow)
+    actualizado_el: datetime = Field(default_factory=datetime.utcnow)
 
     class Config:
         allow_population_by_field_name = True
         arbitrary_types_allowed = True
-        json_encoders = {ObjectId: str}
+        json_encoders = {ObjectId: str, datetime: lambda v: v.isoformat()}
         use_enum_values = True
         schema_extra = {
             "example": {

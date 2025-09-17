@@ -40,11 +40,21 @@ class SucursalInfo(BaseModel):
     ciudad: str
     direccion: str
 
+    class Config:
+        allow_population_by_field_name = True
+        arbitrary_types_allowed = True
+        json_encoders = {ObjectId: str}
+
 
 class ClienteInfo(BaseModel):
     id: PyObjectId = Field(alias="_id")
     cedula: str
     nombre: str
+
+    class Config:
+        allow_population_by_field_name = True
+        arbitrary_types_allowed = True
+        json_encoders = {ObjectId: str}
 
 
 class ProductoTransaccion(BaseModel):
@@ -56,6 +66,11 @@ class ProductoTransaccion(BaseModel):
     cantidad: float = Field(..., gt=0)
     precio_unitario: float = Field(..., gt=0)
     total: float = Field(..., ge=0)
+
+    class Config:
+        allow_population_by_field_name = True
+        arbitrary_types_allowed = True
+        json_encoders = {ObjectId: str}
 
 
 class Transaccion(BaseModel):
@@ -69,13 +84,13 @@ class Transaccion(BaseModel):
     estado: EstadoTransaccion = EstadoTransaccion.pendiente
     puntos_ganados: int = Field(default=0, ge=0)
     puntos_utilizados: int = Field(default=0, ge=0)
-    creado_el: datetime = Field(default_factory=datetime.now)
+    creado_el: datetime = Field(default_factory=datetime.utcnow)
     finalizado_el: Optional[datetime] = None
 
     class Config:
         allow_population_by_field_name = True
         arbitrary_types_allowed = True
-        json_encoders = {ObjectId: str}
+        json_encoders = {ObjectId: str, datetime: lambda v: v.isoformat()}
         use_enum_values = True
 
 

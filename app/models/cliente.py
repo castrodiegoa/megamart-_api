@@ -29,13 +29,13 @@ class Cliente(BaseModel):
     puntos_totales: int = Field(default=0, ge=0, description="Total de puntos ganados")
     puntos_actuales: int = Field(default=0, ge=0, description="Puntos disponibles")
     puntos_usados: int = Field(default=0, ge=0, description="Puntos ya utilizados")
-    creado_el: datetime = Field(default_factory=datetime.now)
-    actualizado_el: datetime = Field(default_factory=datetime.now)
+    creado_el: datetime = Field(default_factory=datetime.utcnow)
+    actualizado_el: datetime = Field(default_factory=datetime.utcnow)
 
     class Config:
         allow_population_by_field_name = True
         arbitrary_types_allowed = True
-        json_encoders = {ObjectId: str}
+        json_encoders = {ObjectId: str, datetime: lambda v: v.isoformat()}
         schema_extra = {
             "example": {
                 "cedula": "000123",
